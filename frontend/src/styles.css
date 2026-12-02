@@ -136,3 +136,16 @@ body {
 .toast-error { --color-toast: var(--bs-danger); }
 .toast-advertencia { --color-toast: var(--bs-warning); }
 .toast-info { --color-toast: var(--bs-info); }
+
+.avatar-usuario {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--eco-primario-claro);
+  color: var(--eco-primario);
+}
