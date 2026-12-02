@@ -1,0 +1,6 @@
+.git
+target
+frontend
+docs
+*.md
+postman_collection.json
