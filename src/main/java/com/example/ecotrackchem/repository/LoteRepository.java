@@ -23,6 +23,8 @@ public interface LoteRepository extends JpaRepository<Lote, Integer> {
 
     long countByInsumoPrincipalId(Integer insumoId);
 
+    long countByUsuarioId(Integer usuarioId);
+
     @EntityGraph(attributePaths = { "usuario", "insumoPrincipal" })
     @Query(value = """
             SELECT l FROM Lote l JOIN l.usuario u JOIN l.insumoPrincipal i
