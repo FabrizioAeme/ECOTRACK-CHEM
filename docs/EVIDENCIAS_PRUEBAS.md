@@ -4,8 +4,8 @@ Proyecto: **EcoTrack Chem** · Grupo 07
 
 | Capa | Comando | Herramienta |
 |---|---|---|
-| Backend | `mvnw test` | JUnit 5 + MockMvc + H2 en memoria (32 pruebas) |
-| Frontend | `cd frontend && npm test` | Vitest + Angular TestBed + HttpTestingController (28 pruebas) |
+| Backend | `mvnw test` | JUnit 5 + MockMvc + H2 en memoria: **32 / 32 aprobadas** |
+| Frontend | `cd frontend && npm test` | Vitest + Angular TestBed + HttpTestingController: **28 / 28 aprobadas** |
 | API manual | `postman_collection.json` | Postman, pestaña *Tests* en cada petición (34 peticiones) |
 
 ## 1. Pruebas de integración del backend
@@ -47,6 +47,12 @@ una base H2, así que no modifica la base MySQL.
 | CP30 | Eliminar usuario con lotes y luego uno sin lotes | 409; luego 204 y 404 |
 | CP31 | Operador intenta registrar o eliminar usuarios | 403 |
 | — | `contextLoads` | Contexto de Spring sin errores |
+
+```
+[        32 tests found           ]
+[        32 tests successful      ]
+[         0 tests failed          ]
+```
 
 ## 2. Pruebas unitarias del frontend
 
