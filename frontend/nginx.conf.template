@@ -13,7 +13,7 @@ server {
         proxy_pass ${API_URL};
         proxy_ssl_server_name on;
         proxy_set_header Host $proxy_host;
-        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-Proto $protocolo_origen;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_read_timeout 90s;
