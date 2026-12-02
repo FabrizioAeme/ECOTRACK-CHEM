@@ -1,11 +1,11 @@
 # EcoTrack Chem - Frontend
 
-Proyecto Integrador (T3) — Interfaz web de **EcoTrack Chem**, sistema de trazabilidad química y
+Proyecto Integrador (Evaluación Final) — Interfaz web de **EcoTrack Chem**, sistema de trazabilidad química y
 gestión de residuos para pymes industriales. Aporta al **ODS 9** (Industria, innovación e infraestructura).
 
-## Alcance de esta entrega (T3)
+## Alcance de la entrega final
 
-Todas las pantallas consumen la API real del backend con JWT; ya no hay datos de ejemplo.
+Todas las pantallas consumen la API real del backend con JWT y cada módulo tiene su CRUD completo.
 
 | Pantalla | Funcionalidad |
 |---|---|
@@ -14,7 +14,7 @@ Todas las pantallas consumen la API real del backend con JWT; ya no hay datos de
 | Cierre de sesión | Manual, automático al vencer el token y ante cualquier respuesta 401 |
 | Panel de control | Indicadores calculados con los datos reales de insumos, lotes y residuos |
 | Insumos / Lotes / Residuos | Listado **paginado del lado del servidor** con búsqueda, filtro, tamaño de página; registro, edición y eliminación |
-| Usuarios | Solo para `ADMINISTRADOR` (protegida con `rolGuard` y por el backend) |
+| Usuarios | Solo para `ADMINISTRADOR` (protegida con `rolGuard` y por el backend): listado paginado con filtro por rol, registro con rol y clave, edición (la clave vacía se conserva) y eliminación |
 
 ### Seguridad
 
@@ -68,7 +68,16 @@ npm run build      # compilación de producción
 npm test           # pruebas unitarias
 ```
 
-La URL del backend se configura en `src/environments/environment.ts`.
+| Archivo | Se usa en | `apiUrl` |
+|---|---|---|
+| `src/environments/environment.ts` | `npm start` y pruebas | `http://localhost:8080` |
+| `src/environments/environment.production.ts` | `npm run build` | vacío: rutas relativas, Nginx reenvía a la API |
+
+## Despliegue
+
+`Dockerfile` compila la aplicación con Node y la sirve con Nginx. `nginx.conf.template` atiende las rutas de
+Angular (`try_files ... /index.html`) y reenvía `/api`, `/auth`, `/swagger-ui` y `/v3/api-docs` a la URL de la
+variable `API_URL`. La guía completa está en [`../docs/DESPLIEGUE.md`](../docs/DESPLIEGUE.md).
 
 ## Estructura
 
@@ -87,7 +96,7 @@ src/app/
     ├── insumos/     insumo-list, insumo-form
     ├── lotes/       lote-list, lote-form
     ├── residuos/    residuo-list, residuo-form
-    └── usuarios/    usuario-list
+    └── usuarios/    usuario-list, usuario-form
 ```
 
 ### Componentes reutilizables (`components/shared`)
