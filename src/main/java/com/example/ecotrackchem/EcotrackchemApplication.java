@@ -22,7 +22,6 @@ public class EcotrackchemApplication {
 		SpringApplication.run(EcotrackchemApplication.class, args);
 	}
 
-	//Datos de prueba de arranque de la aplicacion EckoTrackChem, se crea un usuario administrador y un insumo quimico de prueba
 	@Bean
 	CommandLineRunner commandLineRunner(
 			UsuarioRepository usuarioRepository,
