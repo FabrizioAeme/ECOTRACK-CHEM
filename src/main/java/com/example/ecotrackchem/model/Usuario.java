@@ -23,8 +23,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-// Usuario de la plataforma (operador de laboratorio, auditor ambiental o administrador). Es una entidad de negocio y el principal metodo de autenticacion de Spring Security //
-
 @Entity
 @Table(name = "usuarios")
 @Getter

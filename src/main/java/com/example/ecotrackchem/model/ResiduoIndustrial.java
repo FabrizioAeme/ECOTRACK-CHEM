@@ -21,7 +21,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-//Subproducto contaminante generado por procesos industriales y se asocia al lote de insumos quimicos//
 @Entity
 @Table(name = "residuos_industriales")
 @Getter

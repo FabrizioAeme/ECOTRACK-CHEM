@@ -1,22 +1,13 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { environment } from '../../environments/environment';
-import { Usuario } from '../models/usuario.interface';
+import { Service } from '@angular/core';
+import { Usuario, UsuarioRequest } from '../models/usuario.interface';
+import { CrudService } from './crud.service';
 
 @Service()
-export class UsuarioService {
-  private http = inject(HttpClient);
-  private readonly API_URL = `${environment.apiUrl}/api/v1/usuarios`;
-
-  listar() {
-    return this.http.get<Usuario[]>(this.API_URL);
-  }
-
-  obtener(id: number) {
-    return this.http.get<Usuario>(`${this.API_URL}/${id}`);
-  }
+export class UsuarioService extends CrudService<Usuario, UsuarioRequest> {
+  protected override readonly recurso = 'usuarios';
+  protected override readonly parametroFiltro = 'rol';
 
   perfil() {
-    return this.http.get<Usuario>(`${this.API_URL}/me`);
+    return this.http.get<Usuario>(`${this.url}/me`);
   }
 }

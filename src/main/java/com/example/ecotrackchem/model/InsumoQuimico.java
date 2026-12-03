@@ -23,8 +23,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-//Materia prima (solvente, concentrado, aceite base, etc.) identificada mediante su codigo CAS (identificador quimico internacional)//
-
 @Entity
 @Table(name = "insumos_quimicos")
 @Getter

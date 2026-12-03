@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: db_ecotrackchem
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-ecotrack123}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-ecotrack123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/db_ecotrackchem?createDatabaseIfNotExist=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD:-ecotrack123}
+      JWT_SECRET: ${JWT_SECRET:-ecotrackchemsupersecretkeythatshouldbelongandcomplex1234567890}
+      SHOW_SQL: "false"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:4200}
+      DATOS_DEMO: ${DATOS_DEMO:-true}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8080
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

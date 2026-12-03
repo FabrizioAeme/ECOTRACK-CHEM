@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "EcoTrack Chem - Backend T3",
-    "description": "Pruebas de la API de EcoTrack Chem (T3): login JWT, endpoints protegidos, roles, paginacion, reglas de negocio y errores 400/401/403/404/409. Ejecuta primero \"Auth > Login (obtener JWT)\". La documentacion interactiva esta en {{base_url}}/swagger-ui.html",
+    "name": "EcoTrack Chem - Backend (Evaluacion Final)",
+    "description": "Pruebas de la API de EcoTrack Chem (Evaluacion Final): login JWT, endpoints protegidos, roles, paginacion, reglas de negocio y errores 400/401/403/404/409. Ejecuta primero \"Auth > Login (obtener JWT)\". La documentacion interactiva esta en {{base_url}}/swagger-ui.html",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -28,6 +28,10 @@
     {
       "key": "usuario_id",
       "value": "1"
+    },
+    {
+      "key": "usuario_correo",
+      "value": ""
     }
   ],
   "auth": {
@@ -193,6 +197,126 @@
             "method": "GET",
             "url": "{{base_url}}/api/v1/usuarios/{{usuario_id}}"
           }
+        },
+        {
+          "name": "Listar usuarios paginado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/usuarios/paginado?pagina=0&tamanio=5&ordenarPor=nombres&direccion=asc&buscar=&rol="
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('trae metadatos de paginacion', () => pm.expect(pm.response.json()).to.have.property('totalPaginas'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear usuario (auditor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Carla\",\n  \"apellidos\": \"Mendoza\",\n  \"correo\": \"carla.{{$timestamp}}@ecotrackchem.com\",\n  \"clave\": \"auditor123\",\n  \"rol\": \"AUDITOR_AMBIENTAL\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('responde 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "if (data.id) { pm.collectionVariables.set('usuario_id', data.id); pm.collectionVariables.set('usuario_correo', data.correo); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar usuario sin cambiar clave",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/usuarios/{{usuario_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Carla Sofia\",\n  \"apellidos\": \"Mendoza\",\n  \"correo\": \"{{usuario_correo}}\",\n  \"clave\": null,\n  \"rol\": \"OPERADOR_LABORATORIO\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('cambia el rol', () => pm.expect(pm.response.json().rol).to.eql('OPERADOR_LABORATORIO'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear usuario con correo duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Otro\",\n  \"apellidos\": \"Admin\",\n  \"correo\": \"admin@ecotrackchem.com\",\n  \"clave\": \"clave123\",\n  \"rol\": \"ADMINISTRADOR\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('responde 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar usuario",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/usuarios/{{usuario_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('responde 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },

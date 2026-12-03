@@ -20,7 +20,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("EcoTrack Chem API")
-                        .version("T3")
+                        .version("1.0.0")
                         .description("API REST de trazabilidad quimica y gestion de residuos para pymes industriales. "
                                 + "Para probar los endpoints protegidos: ejecuta POST /auth/authenticate, copia el "
                                 + "access_token y pegalo en el boton Authorize.")

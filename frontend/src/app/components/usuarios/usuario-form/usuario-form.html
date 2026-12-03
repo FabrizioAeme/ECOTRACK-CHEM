@@ -1,0 +1,118 @@
+<app-encabezado-pagina
+  [titulo]="esEdicion() ? 'Editar usuario' : 'Registrar usuario'"
+  subtitulo="Datos de la cuenta y rol dentro de la plataforma"
+  icono="bi-person-badge"
+>
+  <a routerLink="/usuarios" class="btn btn-light"><i class="bi bi-arrow-left me-1"></i>Volver al listado</a>
+</app-encabezado-pagina>
+
+@if (cargando()) {
+  <app-indicador-carga texto="Cargando usuario..." />
+} @else {
+@if (errorServidor()) {
+  <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+    <i class="bi bi-x-circle-fill"></i>
+    <span>{{ errorServidor() }}</span>
+  </div>
+}
+
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card card-eco">
+        <div class="card-body p-4">
+          <h2 class="titulo-seccion">Datos personales</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nombres" class="form-label">Nombres <span class="text-danger">*</span></label>
+              <input id="nombres" class="form-control" formControlName="nombres" placeholder="Ej. Ana María"
+                [class.is-invalid]="invalido('nombres')" />
+              <app-error-campo [control]="form.controls.nombres" />
+            </div>
+            <div class="col-md-6">
+              <label for="apellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+              <input id="apellidos" class="form-control" formControlName="apellidos" placeholder="Ej. Torres Díaz"
+                [class.is-invalid]="invalido('apellidos')" />
+              <app-error-campo [control]="form.controls.apellidos" />
+            </div>
+            <div class="col-12">
+              <label for="correo" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+              <input id="correo" type="email" class="form-control" formControlName="correo" autocomplete="off"
+                placeholder="nombre@empresa.com" [class.is-invalid]="invalido('correo')" />
+              <app-error-campo [control]="form.controls.correo" />
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h2 class="titulo-seccion">Rol en la plataforma</h2>
+          <app-selector-catalogo formControlName="rol" etiqueta="Rol" [opciones]="roles" [mostrarDescripcion]="true"
+            [class.is-invalid]="invalido('rol')" />
+          <app-error-campo [control]="form.controls.rol" [mensajes]="{ required: 'Selecciona el rol del usuario.' }" />
+          @if (esCuentaPropia()) {
+            <div class="form-text"><i class="bi bi-lock me-1"></i>No puedes cambiar el rol de tu propia cuenta.</div>
+          }
+
+          <hr class="my-4" />
+
+          <h2 class="titulo-seccion">{{ esEdicion() ? 'Cambiar contraseña' : 'Contraseña' }}</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="clave" class="form-label">
+                Contraseña @if (!esEdicion()) {<span class="text-danger">*</span>}
+              </label>
+              <input id="clave" class="form-control" formControlName="clave" autocomplete="new-password"
+                [type]="mostrarClave() ? 'text' : 'password'" [class.is-invalid]="invalido('clave')" />
+              <app-error-campo [control]="form.controls.clave" />
+            </div>
+            <div class="col-md-6">
+              <label for="confirmarClave" class="form-label">Confirmar contraseña</label>
+              <input id="confirmarClave" class="form-control" formControlName="confirmarClave" autocomplete="new-password"
+                [type]="mostrarClave() ? 'text' : 'password'" [class.is-invalid]="invalido('confirmarClave')" />
+              <app-error-campo [control]="form.controls.confirmarClave" />
+            </div>
+          </div>
+          <div class="form-check mt-2">
+            <input id="mostrarClave" type="checkbox" class="form-check-input" [checked]="mostrarClave()"
+              (change)="mostrarClave.set(!mostrarClave())" />
+            <label for="mostrarClave" class="form-check-label small">Mostrar contraseñas</label>
+          </div>
+          @if (esEdicion()) {
+            <div class="form-text">Déjala en blanco para conservar la contraseña actual.</div>
+          }
+        </div>
+
+        <div class="card-footer d-flex justify-content-end gap-2 p-3">
+          <a routerLink="/usuarios" class="btn btn-light">Cancelar</a>
+          <button type="submit" class="btn btn-primary px-4" [disabled]="guardando()">
+            @if (guardando()) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Guardando...
+            } @else {
+              <i class="bi bi-check-lg me-1"></i>{{ esEdicion() ? 'Guardar cambios' : 'Registrar usuario' }}
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card card-eco">
+        <div class="card-body">
+          <h2 class="h6 fw-bold"><i class="bi bi-shield-check me-2 text-success"></i>Permisos por rol</h2>
+          <ul class="list-unstyled small mb-3">
+            @for (rol of roles; track rol.valor) {
+              <li class="mb-2">
+                <app-insignia [valor]="rol.valor" [opciones]="roles" />
+                <div class="text-body-secondary mt-1">{{ rol.descripcion }}</div>
+              </li>
+            }
+          </ul>
+          <p class="small text-body-secondary mb-0">
+            La contraseña debe tener entre 6 y 60 caracteres e incluir al menos una letra y un número.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+}

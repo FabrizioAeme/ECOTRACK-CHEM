@@ -26,7 +26,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-//Registro de la produccion/sintesis de un producto especifico. Relaciona al usuario que autoriza la produccion con el insumo*quimico principal utilizado, y es el origen de los residuosindustriales generados durante el proceso//
 @Entity
 @Table(name = "lotes")
 @Getter
